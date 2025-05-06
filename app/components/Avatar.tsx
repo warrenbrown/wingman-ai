@@ -4,11 +4,11 @@ import Image from "next/image";
 import React from "react";
 
 interface AvatarProps {
-  seed: string;
+  seed?: string;
   className?: string;
 }
 
-const Avatar = ({ seed, className }: AvatarProps) => {
+const Avatar = ({ seed = "Alex", className }: AvatarProps) => {
   const avatar = createAvatar(rings, {
     seed,
     // ... other options

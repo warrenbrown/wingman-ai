@@ -1,14 +1,18 @@
 import React from "react";
 import Header from "../components/Header";
+import Sidebar from "../components/Sidebar";
 
 const AdminLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
   return (
-    <div>
+    <div className="flex flex-col flex-1">
       {/* Header */}
       <Header />
-      <div>
+      <div className="flex flex-col flex-1 lg:flex-row bg-gray-100">
         {/* Sidebar */}
-        <div>{children}</div>
+        <Sidebar />
+        <div className="flex justify-center flex-1 lg:justify-start max-w-5xl mx-auto items-start">
+          {children}
+        </div>
       </div>
     </div>
   );
