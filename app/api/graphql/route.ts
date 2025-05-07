@@ -21,8 +21,6 @@ export async function POST(request: NextRequest) {
         `,
         variables,
       });
-
-      console.log("DEBUG-1", result);
     } else {
       //  Handle queries
       result = await serverClient.query({
@@ -33,9 +31,8 @@ export async function POST(request: NextRequest) {
       });
     }
     const data = result?.data;
-    console.log(data);
     return NextResponse.json(
-      { data },
+      { data, message: "Succcess" },
       {
         headers: corsHeaders,
       }

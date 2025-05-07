@@ -17,3 +17,30 @@ export const CREATE_CHATBOT = gql`
     }
   }
 `;
+
+export const REMOVE_CHARACTERISTIC = gql`
+  mutation DeleteChatbotCharacteristics($id: Int!) {
+    deleteChatbot_characteristics(id: $id) {
+      id
+      content
+    }
+  }
+`;
+
+export const CREATE_CHATBOT_CHARACTERISTIC = gql`
+  mutation CreateChatbotCharacteristics(
+    $chatbot_id: Int!
+    $content: String!
+    $createdAt: DateTime!
+  ) {
+    insertChatbot_characteristics(
+      chatbot_id: $chatbot_id
+      content: $content
+      created_at: $createdAt
+    ) {
+      id
+      content
+      chatbot_id
+    }
+  }
+`;

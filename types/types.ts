@@ -1,0 +1,43 @@
+export interface Chatbot {
+  id: number;
+  clerk_user_id: string;
+  name: string;
+  created_at: string;
+  chatbot_characteristics: ChatbotCharacteristics[];
+  chat_sessions: ChatSessions[];
+}
+export interface ChatbotCharacteristics {
+  id: number;
+  chatbot_id: number;
+  content: string;
+  created_at: string;
+}
+
+export interface ChatSessions {
+  id: number;
+  clerk_user_id: string;
+  guest_id: number;
+  created_at: string;
+}
+
+export interface Guest {
+  id: number;
+  name: string;
+  email: string;
+  created_at: string;
+}
+
+export interface Message {
+  id: number;
+  chat_session_id: number;
+  content: string;
+  sender: "ai" | "user";
+  created_at: string;
+}
+
+export interface GetChatBotByIdResponse {
+  chatbots: Chatbot;
+}
+export interface GetChatBotByIdVariables {
+  id: string;
+}

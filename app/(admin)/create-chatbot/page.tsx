@@ -1,7 +1,6 @@
 "use client";
 import Jumbotron from "@/app/components/Jumbotron";
 import { CREATE_CHATBOT } from "@/graphql/mutations/mutations";
-
 import { useMutation } from "@apollo/client";
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
@@ -11,9 +10,6 @@ const CreateChatbotPage = () => {
   const { user } = useUser();
   const [name, setName] = useState("");
   const router = useRouter();
-
-  console.log(name);
-
   const [createChatbot] = useMutation(CREATE_CHATBOT, {
     variables: {
       clerk_user_id: user?.id,
@@ -29,7 +25,6 @@ const CreateChatbotPage = () => {
       const data = await createChatbot();
       setName("");
       router.push(`/edit-chatbot/${data.data.insertChatbots.id}`);
-      console.log("DATA:", data);
     } catch (error) {
       console.error("There was an error creating Chatbot", error);
     }

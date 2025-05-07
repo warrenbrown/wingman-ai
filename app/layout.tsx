@@ -9,6 +9,7 @@ import {
 import { type Metadata } from "next";
 import "./globals.css";
 import ApolloProviderWrapper from "@/components/AppolloProvider";
+import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
   title: "Clerk Next.js Quickstart",
@@ -26,7 +27,7 @@ export default function RootLayout({
         <html lang="en">
           <body className="min-h-screen flex">
             {children}
-            {/* Toaster */}
+            <Toaster />
           </body>
         </html>
       </ClerkProvider>
