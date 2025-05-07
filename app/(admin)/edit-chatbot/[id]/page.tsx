@@ -1,33 +1,44 @@
 "use client";
-import Avatar from "@/app/components/Avatar";
 import Loading from "@/app/(admin)/loading";
+import Avatar from "@/app/components/Avatar";
+import CustomCard from "@/components/CustomCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BASE_URL } from "@/graphql/appolloClient";
-import { GET_CHATBOT_BY_ID } from "@/graphql/queries/queries";
 import {
-  ChatbotCharacteristics,
-  GetChatBotByIdResponse,
-  GetChatBotByIdVariables,
-} from "@/types/types";
+  CREATE_CHATBOT_CHARACTERISTIC,
+  DELETE_CHATBOT,
+  UPDATE_CHATBOT,
+} from "@/graphql/mutations/mutations";
+import { GET_CHATBOT_BY_ID } from "@/graphql/queries/queries";
+import { GetChatBotByIdResponse, GetChatBotByIdVariables } from "@/types/types";
 import { useMutation, useQuery } from "@apollo/client";
 import { useUser } from "@clerk/nextjs";
 import { Copy } from "lucide-react";
 import Link from "next/link";
-import React, { FormEvent, use, useEffect, useState } from "react";
+import { redirect, useRouter } from "next/navigation";
+import { FormEvent, use, useEffect, useState } from "react";
 import { toast } from "sonner";
-import CustomCard from "@/components/CustomCard";
-import { CREATE_CHATBOT_CHARACTERISTIC } from "@/graphql/mutations/mutations";
-
-interface EditChatbotProps {
-  // params: { Promise id: string };
-}
 
 const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
   const [url, setUrl] = useState("");
+  const router = useRouter();
+  const { user } = useUser();
   const [chatbotName, setChatbotName] = useState("");
+  const [deleteChatbot] = useMutation(DELETE_CHATBOT);
   const { id } = use(params);
   const [newCharacteristic, setNewCharacteristic] = useState("");
+
+  const [updateChatbot] = useMutation(UPDATE_CHATBOT, {
+    variables: {
+      id,
+      clerk_user_id: user?.id,
+      name: chatbotName,
+      created_at: new Date().toISOString(),
+    },
+    refetchQueries: ["GetChatBotById"],
+  });
+
   const { data, loading, error } = useQuery<
     GetChatBotByIdResponse,
     GetChatBotByIdVariables
@@ -74,12 +85,42 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
     setUrl(url);
   }, [id]);
 
-  const handleDelete = () => {
-    console.log("Delete Item");
+  const handleUpdateChatbot = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!user) return;
+    try {
+      const promise = updateChatbot();
+      setChatbotName("");
+      toast.promise(promise, {
+        loading: "Updating....",
+        success: "Chatbot successfully updated!",
+        error: "Failed to update chatbot!",
+      });
+    } catch (error) {
+      console.error(error);
+      console.log(error);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    const isConfirmed = window.confirm(
+      "Are you sure you want to delete chatbot?"
+    );
+    if (!isConfirmed) return;
+
+    try {
+      const promise = deleteChatbot({ variables: { id } });
+      toast.promise(promise, {
+        loading: "Deleting...",
+        success: "Chatbot successfully deleted!",
+        error: "Failed to delete chatbot",
+      });
+      router.push(`/create-chatbot`);
+    } catch (error) {}
   };
 
   if (loading) return <Loading />;
-
+  if (!data?.chatbots) return redirect("/view-chatbots");
   return (
     <div className="px-0 md:p-10">
       <div className="md:sticky md:top-0 z-50 sm:max-w-sm ml-auto space-y2 md:border p-5 rounded-b-lg md:rounded-lg bg-[#f46494]">
@@ -108,14 +149,14 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
         <Button
           className="absolute top-2 right-2 h-8 w-2"
           variant={"destructive"}
-          onClick={handleDelete}
+          onClick={() => handleDelete(id)}
         >
           X
         </Button>
         <div className="flex space-x-4">
           <Avatar seed={chatbotName} />
           <form
-            // onSubmit={handleUpdateChatbot}
+            onSubmit={handleUpdateChatbot}
             className="flex flex-1 space-x-2 items-center"
           >
             <Input
@@ -137,16 +178,17 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
           Your chatbot is eqpuipped with the following information to assit you
           in your conversations with your customers & users
         </p>
-        <div className="flex space-x-4 flex-col">
+        <div className="flex space-x-4 flex-col bg-gray-200 rounded-md mt-5 md:p-5">
           <form
             onSubmit={handlCreateCharacteristic}
-            className="flex flex-1 space-x-2 items-center"
+            className="flex flex-1 space-x-2 items-center mb-5"
           >
             <Input
               value={newCharacteristic}
               type="text"
               placeholder="Example: If customer asks for prices, provide pricing page: www.example.com/pricing"
               onChange={(e) => setNewCharacteristic(e.target.value)}
+              className="  border-2 border-gray-300"
             />
             <Button type="submit" disabled={!newCharacteristic}>
               Add

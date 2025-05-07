@@ -44,3 +44,31 @@ export const CREATE_CHATBOT_CHARACTERISTIC = gql`
     }
   }
 `;
+
+export const DELETE_CHATBOT = gql`
+  mutation DeleteChatbot($id: Int!) {
+    deleteChatbots(id: $id) {
+      name
+      id
+    }
+  }
+`;
+
+export const UPDATE_CHATBOT = gql`
+  mutation UpdateChatBot(
+    $id: Int!
+    $clerk_user_id: String
+    $name: String
+    $created_at: DateTime!
+  ) {
+    updateChatbots(
+      id: $id
+      clerk_user_id: $clerk_user_id
+      name: $name
+      created_at: $created_at
+    ) {
+      id
+      name
+    }
+  }
+`;
