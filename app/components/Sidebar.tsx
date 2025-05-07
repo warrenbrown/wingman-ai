@@ -12,10 +12,21 @@ const Sidebar = () => {
           title="Create"
           subtitle="New Chatbot"
           Icon={BotMessageSquare}
+          slug="create-chatbot"
         />
 
-        <IconTextBox title="Edit" subtitle="Chatbots" Icon={PencilLine} />
-        <IconTextBox title="View" subtitle="Sessions" Icon={Search} />
+        <IconTextBox
+          title="Edit"
+          subtitle="Chatbots"
+          Icon={PencilLine}
+          slug="edit-chatbots"
+        />
+        <IconTextBox
+          title="View"
+          subtitle="Sessions"
+          Icon={Search}
+          slug="view-sessions"
+        />
       </ul>
     </div>
   );
