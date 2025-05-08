@@ -1,6 +1,6 @@
 "use client";
 import Loading from "@/app/(admin)/loading";
-import Avatar from "@/app/components/Avatar";
+import Avatar from "@/components/Avatar";
 import CustomCard from "@/components/CustomCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -146,6 +146,9 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
         </div>
       </div>
       <section className="relative mt-5 bg-white p-5 md:p-10 rounded-lg">
+        <Link href={"/view-chatbots"} className="absolute top-2 left-2 ">
+          View your ChatBots
+        </Link>
         <Button
           className="absolute top-2 right-2 h-8 w-2"
           variant={"destructive"}

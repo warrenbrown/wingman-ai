@@ -41,3 +41,9 @@ export interface GetChatBotByIdResponse {
 export interface GetChatBotByIdVariables {
   id: string;
 }
+export interface GetChatBotByUserData {
+  chatbotsListByClerkUserId: Chatbot[];
+}
+export interface GetChatBotByUserDataVariables {
+  clerk_user_id: string;
+}

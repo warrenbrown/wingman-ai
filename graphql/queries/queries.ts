@@ -24,6 +24,34 @@ export const GET_CHATBOT_BY_ID = gql`
     }
   }
 `;
+
+export const GET_CHATBOTS_BY_USER_ID = gql`
+  query GetChatbotsByUserId($clerk_user_id: String!) {
+    chatbotsListByClerkUserId(clerk_user_id: $clerk_user_id) {
+      id
+      name
+      created_at
+      chatbot_characteristics {
+        content
+      }
+      chat_sessions {
+        id
+      }
+    }
+  }
+`;
+
+// queryAuthor(filter: { name: { anyofterms: "Lee" } })
+// user_2wiimfm2HIC1hutRm2M0kLlsyYP
+// query {
+//   queryPost(filter: { id: ["0x1", "0x2", "0x3", "0x4"] }) {
+//     id
+//     title
+//     text
+//     datePublished
+//   }
+// }
+
 // query MyQuery3 {
 //     chatbots(id: 3) {
 //       created_at

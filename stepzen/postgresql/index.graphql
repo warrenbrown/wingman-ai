@@ -1,3 +1,19 @@
+input StringFilter {
+  eq: String
+  lt: String
+  gt: String
+}
+
+input IntFilter {
+  eq: Int
+  lt: Int
+  gt: Int
+}
+
+input ChatbotFilterInput {
+  clerk_user_id: StringFilter
+}
+
 type Chat_sessions {
   chatbot_id: Int
   chatbots: Chatbots
@@ -160,6 +176,15 @@ type Query {
       type: "postgresql"
       schema: "public"
       table: "chatbots"
+      configuration: "postgresql_config"
+    )
+  chatbotsListByClerkUserId(clerk_user_id: String!): [Chatbots]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT * FROM chatbots WHERE clerk_user_id = $1 ORDER BY created_at DESC
+      """
       configuration: "postgresql_config"
     )
   chatbotsPaginatedList(first: Int, after: Int): [Chatbots]

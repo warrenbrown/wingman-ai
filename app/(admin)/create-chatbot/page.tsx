@@ -1,5 +1,5 @@
 "use client";
-import Jumbotron from "@/app/components/Jumbotron";
+import Jumbotron from "@/components/Jumbotron";
 import { CREATE_CHATBOT } from "@/graphql/mutations/mutations";
 import { useMutation } from "@apollo/client";
 import { useUser } from "@clerk/nextjs";
