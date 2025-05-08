@@ -27,7 +27,7 @@ const ChatbotDetails = ({ chatbot }: ChatbotDetailsProps) => {
           )}
 
           {chatbot.chatbot_characteristics.map((characteristic) => (
-            <li className="list-disc break-words" key={characteristic.id}>
+            <li key={characteristic?.id} className="list-disc break-words">
               {characteristic.content}
             </li>
           ))}

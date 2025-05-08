@@ -16,7 +16,7 @@ export interface ChatbotCharacteristics {
 export interface ChatSessions {
   id: number;
   clerk_user_id: string;
-  guest_id: number;
+  guests: Guest;
   created_at: string;
 }
 
@@ -46,4 +46,11 @@ export interface GetChatBotByUserData {
 }
 export interface GetChatBotByUserDataVariables {
   clerk_user_id: string;
+}
+
+export interface GetUserChatbotsResponse {
+  chatbotsByUser: Chatbot[];
+}
+export interface GetUserChatbotsVariables {
+  userId: string;
 }

@@ -171,6 +171,13 @@ type Query {
       table: "chatbots"
       configuration: "postgresql_config"
     )
+  chatbotsByUser(clerk_user_id: String!): [Chatbots]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "chatbots"
+      configuration: "postgresql_config"
+    )
   chatbotsList: [Chatbots]
     @dbquery(
       type: "postgresql"

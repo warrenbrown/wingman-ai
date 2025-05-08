@@ -25,7 +25,7 @@ const Sidebar = () => {
           title="View"
           subtitle="Sessions"
           Icon={Search}
-          slug="view-sessions"
+          slug="review-sessions"
         />
       </ul>
     </div>

@@ -41,6 +41,23 @@ export const GET_CHATBOTS_BY_USER_ID = gql`
   }
 `;
 
+export const GET_USER_CHATBOTS = gql`
+  query GetUserChatbots($userId: String!) {
+    chatbotsByUser(clerk_user_id: $userId) {
+      id
+      name
+      chat_sessions {
+        id
+        created_at
+        guests {
+          name
+          email
+        }
+      }
+    }
+  }
+`;
+
 // queryAuthor(filter: { name: { anyofterms: "Lee" } })
 // user_2wiimfm2HIC1hutRm2M0kLlsyYP
 // query {
