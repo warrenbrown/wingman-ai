@@ -5,7 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
-} from "@radix-ui/react-accordion";
+} from "./ui/accordion";
 import React from "react";
 import Avatar from "./Avatar";
 import Link from "next/link";
