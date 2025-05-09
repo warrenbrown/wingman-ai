@@ -35,6 +35,21 @@ export interface Message {
   created_at: string;
 }
 
+export interface ChatSessionMessages {
+  chat_sessions: {
+    id: number;
+    created_at: string;
+    messages: Message[];
+    guests: {
+      name: string;
+      email: string;
+    };
+    chatbots: {
+      name: string;
+    };
+  };
+}
+
 export interface GetChatBotByIdResponse {
   chatbots: Chatbot;
 }
@@ -53,4 +68,21 @@ export interface GetUserChatbotsResponse {
 }
 export interface GetUserChatbotsVariables {
   userId: string;
+}
+export interface GetChatSessionMessagesResponse {
+  chat_sessions: {
+    id: number;
+    created_at: string;
+    messages: Message[];
+    guests: {
+      name: string;
+      email: string;
+    };
+    chatbots: {
+      name: string;
+    };
+  };
+}
+export interface GetChatSessionMessagesVariables {
+  id: number;
 }

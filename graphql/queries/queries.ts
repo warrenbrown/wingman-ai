@@ -58,36 +58,24 @@ export const GET_USER_CHATBOTS = gql`
   }
 `;
 
-// queryAuthor(filter: { name: { anyofterms: "Lee" } })
-// user_2wiimfm2HIC1hutRm2M0kLlsyYP
-// query {
-//   queryPost(filter: { id: ["0x1", "0x2", "0x3", "0x4"] }) {
-//     id
-//     title
-//     text
-//     datePublished
-//   }
-// }
-
-// query MyQuery3 {
-//     chatbots(id: 3) {
-//       created_at
-//       id
-//       name
-//       chatbot_characteristics {
-//         id
-//         content
-//         created_at
-//       }
-//       chat_sessions {
-//         id
-//         created_at
-//         guest_id
-//         messages {
-//           id
-//           content
-//           created_at
-//         }
-//       }
-//     }
-//   }
+export const GET_CHAT_SESSION_MESSAGES = gql`
+  query GetChatSessionMessages($id: Int!) {
+    chat_sessions(id: $id) {
+      id
+      created_at
+      messages {
+        id
+        created_at
+        content
+        sender
+      }
+      chatbots {
+        name
+      }
+      guests {
+        name
+        email
+      }
+    }
+  }
+`;
