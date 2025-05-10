@@ -8,6 +8,8 @@ import {
 } from "@clerk/nextjs";
 import { type Metadata } from "next";
 import "./globals.css";
+import ApolloProviderWrapper from "@/components/AppolloProvider";
+import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
   title: "Clerk Next.js Quickstart",
@@ -20,13 +22,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
-      <html lang="en">
-        <body className="min-h-screen flex">
-          {children}
-          {/* Toaster */}
-        </body>
-      </html>
-    </ClerkProvider>
+    <ApolloProviderWrapper>
+      <ClerkProvider>
+        <html lang="en">
+          <body className="min-h-screen flex">
+            {children}
+            <Toaster />
+          </body>
+        </html>
+      </ClerkProvider>
+    </ApolloProviderWrapper>
   );
 }

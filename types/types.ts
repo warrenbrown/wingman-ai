@@ -1,0 +1,94 @@
+export interface Chatbot {
+  id: number;
+  clerk_user_id: string;
+  name: string;
+  created_at: string;
+  chatbot_characteristics: ChatbotCharacteristics[];
+  chat_sessions: ChatSessions[];
+}
+export interface ChatbotCharacteristics {
+  id: number;
+  chatbot_id: number;
+  content: string;
+  created_at: string;
+}
+
+export interface ChatSessions {
+  id: number;
+  clerk_user_id: string;
+  guests: Guest;
+  created_at: string;
+}
+
+export interface Guest {
+  id: number;
+  name: string;
+  email: string;
+  created_at: string;
+}
+
+export interface Message {
+  id: number;
+  chat_session_id: number;
+  content: string;
+  sender: "ai" | "user";
+  created_at: string;
+}
+
+export interface ChatSessionMessages {
+  chat_sessions: {
+    id: number;
+    created_at: string;
+    messages: Message[];
+    guests: {
+      name: string;
+      email: string;
+    };
+    chatbots: {
+      name: string;
+    };
+  };
+}
+
+export interface GetChatBotByIdResponse {
+  chatbots: Chatbot;
+}
+export interface GetChatBotByIdVariables {
+  id: string;
+}
+export interface GetChatBotByUserData {
+  chatbotsListByClerkUserId: Chatbot[];
+}
+export interface GetChatBotByUserDataVariables {
+  clerk_user_id: string;
+}
+
+export interface GetUserChatbotsResponse {
+  chatbotsByUser: Chatbot[];
+}
+export interface GetUserChatbotsVariables {
+  userId: string;
+}
+export interface GetChatSessionMessagesResponse {
+  chat_sessions: {
+    id: number;
+    created_at: string;
+    messages: Message[];
+    guests: {
+      name: string;
+      email: string;
+    };
+    chatbots: {
+      name: string;
+    };
+  };
+}
+export interface GetChatSessionMessagesVariables {
+  id: number;
+}
+
+// export interface ChatCompetionMessageParam {
+//   role: "system" | "user";
+//   name: string;
+//   content: string;
+// }
