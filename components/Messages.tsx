@@ -58,7 +58,7 @@ const Messages = ({
               className={`chat-bubble text-white rounded-xl ${
                 isSender
                   ? "chat-bubble-primary bg-[#f46494]"
-                  : "chat-bubble-secondary bg-gray-200 text-gray-900"
+                  : "chat-bubble-secondary bg-gray-500 text-gray-900"
               }`}
             >
               {message.content}
