@@ -1,15 +1,8 @@
-import {
-  ClerkProvider,
-  SignInButton,
-  SignUpButton,
-  SignedIn,
-  SignedOut,
-  UserButton,
-} from "@clerk/nextjs";
-import { type Metadata } from "next";
-import "./globals.css";
 import ApolloProviderWrapper from "@/components/AppolloProvider";
 import { Toaster } from "@/components/ui/sonner";
+import { ClerkProvider } from "@clerk/nextjs";
+import { type Metadata } from "next";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Clerk Next.js Quickstart",

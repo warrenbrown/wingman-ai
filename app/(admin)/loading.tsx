@@ -1,6 +1,4 @@
 import Avatar from "@/components/Avatar";
-import { Loader2 } from "lucide-react";
-import React from "react";
 
 const Loading = () => {
   return (

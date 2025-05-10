@@ -1,11 +1,9 @@
 "use client";
 import { Message } from "@/types/types";
-import { usePathname } from "next/navigation";
-import React, { useEffect, useRef } from "react";
-import Avatar from "./Avatar";
 import { UserCircle } from "lucide-react";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import Avatar from "./Avatar";
 
 interface MessagesProps {
   messages: Message[];

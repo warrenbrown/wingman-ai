@@ -1,5 +1,7 @@
 "use client";
-import React, { FormEvent, use, useEffect, useState } from "react";
+import Avatar from "@/components/Avatar";
+import Messages from "@/components/Messages";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -7,27 +9,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
-import {
-  GetChatBotByIdResponse,
-  GetChatSessionMessagesResponse,
-  GetChatSessionMessagesVariables,
-  Message,
-} from "@/types/types";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
-import { startNewChat } from "@/lib/startNewChat";
-import Avatar from "@/components/Avatar";
-import { useQuery } from "@apollo/client";
-import {
-  GET_CHAT_SESSION_MESSAGES,
-  GET_CHATBOT_BY_ID,
-} from "@/graphql/queries/queries";
-import Messages from "@/components/Messages";
-import * as z from "zod";
-import { useForm } from "react-hook-form";
 import {
   Form,
   FormControl,
@@ -36,7 +18,24 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  GET_CHAT_SESSION_MESSAGES,
+  GET_CHATBOT_BY_ID,
+} from "@/graphql/queries/queries";
+import { startNewChat } from "@/lib/startNewChat";
+import {
+  GetChatBotByIdResponse,
+  GetChatSessionMessagesResponse,
+  GetChatSessionMessagesVariables,
+  Message,
+} from "@/types/types";
+import { useQuery } from "@apollo/client";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { FormEvent, use, useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import * as z from "zod";
 
 const formSchema = z.object({
   message: z.string().min(2, "Your message is too short"),
@@ -64,18 +63,14 @@ const ChatbotPage = ({ params }: { params: Promise<{ id: string }> }) => {
     }
   );
 
-  const {
-    loading: loadingQuery,
-    error,
-    data,
-  } = useQuery<GetChatSessionMessagesResponse, GetChatSessionMessagesVariables>(
-    GET_CHAT_SESSION_MESSAGES,
-    {
-      variables: {
-        id: chatId,
-      },
-    }
-  );
+  const { data } = useQuery<
+    GetChatSessionMessagesResponse,
+    GetChatSessionMessagesVariables
+  >(GET_CHAT_SESSION_MESSAGES, {
+    variables: {
+      id: chatId,
+    },
+  });
 
   useEffect(() => {
     if (data) {
