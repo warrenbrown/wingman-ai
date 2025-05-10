@@ -19,7 +19,7 @@ const Sidebar = () => {
           title="Edit"
           subtitle="Chatbots"
           Icon={PencilLine}
-          slug="edit-chatbots"
+          slug="view-chatbots"
         />
         <IconTextBox
           title="View"

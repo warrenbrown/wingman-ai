@@ -72,3 +72,55 @@ export const UPDATE_CHATBOT = gql`
     }
   }
 `;
+
+export const INSERT_MESSAGE = gql`
+  mutation InsertMessage(
+    $id: Int!
+    $content: String!
+    $created_at: DateTime!
+    $sender: String!
+  ) {
+    insertMessages(
+      chat_session_id: $id
+      content: $content
+      created_at: $created_at
+      sender: $sender
+    ) {
+      id
+      content
+      created_at
+      sender
+    }
+  }
+`;
+
+export const INSERT_GUEST = gql`
+  mutation insertGuest(
+    $name: String!
+    $email: String!
+    $created_at: DateTime!
+  ) {
+    insertGuests(name: $name, email: $email, created_at: $created_at) {
+      id
+      email
+      name
+      created_at
+    }
+  }
+`;
+
+export const INSERT_CHAT_SESSION = gql`
+  mutation insertChatSession(
+    $chatbot_id: Int!
+    $created_at: DateTime!
+    $guest_id: Int!
+  ) {
+    insertChat_sessions(
+      chatbot_id: $chatbot_id
+      created_at: $created_at
+      guest_id: $guest_id
+    ) {
+      id
+    }
+  }
+`;

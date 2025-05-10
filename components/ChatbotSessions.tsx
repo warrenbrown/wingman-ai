@@ -16,8 +16,6 @@ interface ChatbotSessionsProps {
 }
 
 const ChatbotSessions = ({ chatbots }: ChatbotSessionsProps) => {
-  console.log(chatbots[0].chat_sessions[0].guests.name);
-
   return (
     <div className="bg-white">
       <Accordion type="single" collapsible>

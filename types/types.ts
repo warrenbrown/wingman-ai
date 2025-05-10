@@ -86,3 +86,9 @@ export interface GetChatSessionMessagesResponse {
 export interface GetChatSessionMessagesVariables {
   id: number;
 }
+
+// export interface ChatCompetionMessageParam {
+//   role: "system" | "user";
+//   name: string;
+//   content: string;
+// }

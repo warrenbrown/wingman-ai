@@ -29,6 +29,8 @@ const Messages = ({
     }
   }, [messages]);
 
+  if (!messages) return;
+
   return (
     <div className="flex-1 flex flex-col overflow-y-auto space-y-10 py-10 px-5 bg-white rounded-lg">
       {messages.map((message) => {
