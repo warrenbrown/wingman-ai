@@ -7,7 +7,6 @@ interface JumbotronProps {
   title: string;
   description: string;
   chatBotName: string;
-  exampleText?: string;
   hasInput?: boolean;
   buttonTitle?: string;
   placeHolderText?: string;
@@ -19,7 +18,6 @@ const Jumbotron = ({
   title,
   description,
   chatBotName,
-  exampleText,
   buttonTitle = "Button Title",
   hasInput = false,
   placeHolderText = "PlaceHolder Text",

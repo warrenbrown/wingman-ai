@@ -39,7 +39,7 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
     refetchQueries: ["GetChatBotById"],
   });
 
-  const { data, loading, error } = useQuery<
+  const { data, loading } = useQuery<
     GetChatBotByIdResponse,
     GetChatBotByIdVariables
   >(GET_CHATBOT_BY_ID, {
@@ -64,7 +64,7 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
     e.preventDefault();
 
     try {
-      const data = await createChatbotCharacteristic();
+      await createChatbotCharacteristic();
       setNewCharacteristic("");
       toast.success("Characteristic created");
     } catch (error) {
@@ -116,7 +116,9 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
         error: "Failed to delete chatbot",
       });
       router.push(`/create-chatbot`);
-    } catch (error) {}
+    } catch (error) {
+      console.error("Failed to Delete Chatbot", error);
+    }
   };
 
   if (loading) return <Loading />;
@@ -175,7 +177,7 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
           </form>
         </div>
         <h2 className="text-xl font-semibold mt-10">
-          Here's what your AI knows
+          Heres what your AI knows
         </h2>
         <p className="">
           Your chatbot is eqpuipped with the following information to assit you

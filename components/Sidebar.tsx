@@ -1,8 +1,6 @@
 "use client";
 import IconTextBox from "@/components/IconTextBox";
 import { BotMessageSquare, PencilLine, Search } from "lucide-react";
-import Link from "next/link";
-import React from "react";
 
 const Sidebar = () => {
   return (

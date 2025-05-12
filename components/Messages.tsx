@@ -1,11 +1,9 @@
 "use client";
 import { Message } from "@/types/types";
-import { usePathname } from "next/navigation";
-import React, { useEffect, useRef } from "react";
-import Avatar from "./Avatar";
 import { UserCircle } from "lucide-react";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import Avatar from "./Avatar";
 
 interface MessagesProps {
   messages: Message[];
@@ -60,7 +58,7 @@ const Messages = ({
               className={`chat-bubble text-white rounded-xl ${
                 isSender
                   ? "chat-bubble-primary bg-[#f46494]"
-                  : "chat-bubble-secondary bg-gray-200 text-gray-900"
+                  : "chat-bubble-secondary bg-gray-500 text-gray-900"
               }`}
             >
               {message.content}
