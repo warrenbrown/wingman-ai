@@ -180,7 +180,7 @@ const ChatbotPage = ({ params }: { params: Promise<{ id: string }> }) => {
                   id="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Chatbot name"
+                  placeholder="Name"
                   className="col-span-3"
                 />
               </div>
