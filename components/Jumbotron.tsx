@@ -43,7 +43,7 @@ const Jumbotron = ({
               className="max-w-lg"
               placeholder={placeHolderText}
             />
-            <Button type="submit" variant="secondary">
+            <Button disabled={!chatBotName} type="submit" variant="default">
               {buttonTitle}
             </Button>
           </form>
