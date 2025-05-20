@@ -1,0 +1,19 @@
+# See https://github.com/actions/labeler
+
+ci: github/**/*
+
+docs: "**/*.md"
+
+test:
+  - src/**/*.test.js
+
+ui:
+  - app/**/*.tsx
+  - components/**/*.tsx
+repo: ./*
+
+dependencies: package.json
+
+cypress:
+  - cypress/*
+  - cypress.config.ts
