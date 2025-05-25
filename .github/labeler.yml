@@ -1,13 +1,22 @@
 # See https://github.com/actions/labeler
+
 docs:
-  - "**/*.md"
+  - paths:
+      - "**/*.md"
 
 test:
-  - src/**/*.test.js
+  - paths:
+      - "src/**/*.test.js"
 
 ui:
-  - app/**/*.tsx
-  - components/**/*.tsx
-repo: ./*
+  - paths:
+      - "app/**/*.tsx"
+      - "components/**/*.tsx"
 
-dependencies: package.json
+repo:
+  - paths:
+      - "./*"
+
+dependencies:
+  - paths:
+      - "package.json"
