@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.1](https://github.com/warrenbrown/wingman-ai/compare/v1.1.0...v1.1.1) (2025-05-25)
+
+
+### Bug Fixes
+
+* cors errors are still happening on vercel ([d4dd1c5](https://github.com/warrenbrown/wingman-ai/commit/d4dd1c56fc1c2d1ba93ca2def6656f973fa1ed89))
+* cors errors are still happening on vercel ([13da33f](https://github.com/warrenbrown/wingman-ai/commit/13da33f3faace00b9758e51d916d831c15b05d5a))
+* labeler github actions error ([03d4fba](https://github.com/warrenbrown/wingman-ai/commit/03d4fba937d03d12456885fd1ce850fff25a6050))
+* labeler github actions error ([c231f4e](https://github.com/warrenbrown/wingman-ai/commit/c231f4e6aab2b96d4dfe965f98e15867a7640c27))
+
 ## [1.1.0](https://github.com/warrenbrown/wingman-ai/compare/v1.0.0...v1.1.0) (2025-05-20)
 
 
