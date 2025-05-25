@@ -8,6 +8,10 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
 
+export function OPTIONS() {
+  return NextResponse.json({}, { headers: corsHeaders });
+}
+
 export async function POST(request: NextRequest) {
   const { query, variables } = await request.json();
 
@@ -39,8 +43,12 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     console.log("Error processing your request", error);
-    return NextResponse.json(error, {
-      status: 500,
-    });
+    return NextResponse.json(
+      { error: "Error processing your request" },
+      {
+        status: 500,
+        headers: corsHeaders,
+      }
+    );
   }
 }

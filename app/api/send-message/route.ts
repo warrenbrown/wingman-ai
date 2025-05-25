@@ -14,6 +14,16 @@ import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 import { ChatCompletionMessageParam } from "openai/resources/index.mjs";
 
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+};
+
+export function OPTIONS() {
+  return NextResponse.json({}, { headers: corsHeaders });
+}
+
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY, // This is the default and can be omitted
 });
@@ -34,7 +44,10 @@ export async function POST(req: NextRequest) {
     const chatbot = data?.chatbots;
 
     if (!chatbot) {
-      return NextResponse.json({ error: "Chatbot not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Chatbot not found" },
+        { status: 404, headers: corsHeaders }
+      );
     }
     // Step 2: Fetch previous messages
 
@@ -93,7 +106,7 @@ export async function POST(req: NextRequest) {
     if (!aiResponse) {
       return NextResponse.json(
         { error: "Failed to generate AI response" },
-        { status: 500 }
+        { status: 500, headers: corsHeaders }
       );
     }
 
@@ -122,12 +135,15 @@ export async function POST(req: NextRequest) {
 
     // Step 6: Return the AI's response to the client
 
-    return NextResponse.json({
-      id: aiMessageResult?.data?.insertMessages?.id,
-      content: aiResponse,
-    });
+    return NextResponse.json(
+      {
+        id: aiMessageResult?.data?.insertMessages?.id,
+        content: aiResponse,
+      },
+      { headers: corsHeaders }
+    );
   } catch (error) {
     console.error("Error sending message", error);
-    return NextResponse.json({ error }, { status: 500 });
+    return NextResponse.json({ error }, { status: 500, headers: corsHeaders });
   }
 }
