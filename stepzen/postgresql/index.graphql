@@ -1,19 +1,3 @@
-input StringFilter {
-  eq: String
-  lt: String
-  gt: String
-}
-
-input IntFilter {
-  eq: Int
-  lt: Int
-  gt: Int
-}
-
-input ChatbotFilterInput {
-  clerk_user_id: StringFilter
-}
-
 type Chat_sessions {
   chatbot_id: Int
   chatbots: Chatbots
@@ -65,6 +49,39 @@ type Messages {
   created_at: DateTime!
   id: Int!
   sender: String!
+}
+
+type Plans {
+  features: JSON
+  id: Int!
+  name: String!
+  price: Int!
+  chatbot_limit: Int!
+  subscriptions: [Subscriptions]
+    @materializer(query: "subscriptionsUsingSubscriptions_plan_id_fkey")
+  users: [Users] @materializer(query: "usersUsingUsers_plan_id_fkey")
+}
+
+type Subscriptions {
+  canceled_at: DateTime
+  clerk_user_id: String
+  id: Int!
+  plan_id: Int
+  plans: Plans @materializer(query: "plansUsingSubscriptions_plan_id_fkey")
+  started_at: DateTime
+  status: String
+  users: Users
+    @materializer(query: "usersUsingSubscriptions_clerk_user_id_fkey")
+}
+
+type Users {
+  clerk_user_id: String!
+  created_at: DateTime!
+  email: String
+  plan_id: Int
+  plans: Plans @materializer(query: "plansUsingUsers_plan_id_fkey")
+  subscriptions: [Subscriptions]
+    @materializer(query: "subscriptionsUsingSubscriptions_clerk_user_id_fkey")
 }
 
 """
@@ -289,6 +306,143 @@ type Query {
       """
       configuration: "postgresql_config"
     )
+  " Queries for type 'Plans' "
+  plans(id: Int!): Plans
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "plans"
+      configuration: "postgresql_config"
+    )
+  plansList: [Plans]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "plans"
+      configuration: "postgresql_config"
+    )
+  plansPaginatedList(first: Int, after: Int): [Plans]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT "features", "id", "name", "price" FROM "plans" ORDER BY "id" LIMIT $1 OFFSET $2
+      """
+      configuration: "postgresql_config"
+    )
+  plansUsingSubscriptions_plan_id_fkey(plan_id: Int!): Plans
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT "features", "id", "name", "price" FROM "plans" WHERE "id" = $1
+      """
+      configuration: "postgresql_config"
+    )
+  plansUsingUsers_plan_id_fkey(plan_id: Int!): Plans
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT "features", "id", "name", "price" FROM "plans" WHERE "id" = $1
+      """
+      configuration: "postgresql_config"
+    )
+  plansUsingplans_name_key(name: String!): Plans
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT * FROM plans WHERE name = $1
+      """
+      configuration: "postgresql_config"
+    )
+  " Queries for type 'Subscriptions' "
+  subscriptions(id: Int!): Subscriptions
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "subscriptions"
+      configuration: "postgresql_config"
+    )
+  subscriptionsList: [Subscriptions]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "subscriptions"
+      configuration: "postgresql_config"
+    )
+  subscriptionsPaginatedList(first: Int, after: Int): [Subscriptions]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT "canceled_at", "clerk_user_id", "id", "plan_id", "started_at", "status" FROM "subscriptions" ORDER BY "id" LIMIT $1 OFFSET $2
+      """
+      configuration: "postgresql_config"
+    )
+  subscriptionsUsingSubscriptions_clerk_user_id_fkey(
+    clerk_user_id: String!
+  ): [Subscriptions]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT "canceled_at", "clerk_user_id", "id", "plan_id", "started_at", "status" FROM "subscriptions" WHERE "clerk_user_id" = $1
+      """
+      configuration: "postgresql_config"
+    )
+  subscriptionsUsingSubscriptions_plan_id_fkey(id: Int!): [Subscriptions]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT "canceled_at", "clerk_user_id", "id", "plan_id", "started_at", "status" FROM "subscriptions" WHERE "plan_id" = $1
+      """
+      configuration: "postgresql_config"
+    )
+  " Queries for type 'Users' "
+  users(clerk_user_id: String!): Users
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "users"
+      configuration: "postgresql_config"
+    )
+  usersList: [Users]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "users"
+      configuration: "postgresql_config"
+    )
+  usersPaginatedList(first: Int, after: Int): [Users]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT "clerk_user_id", "created_at", "email", "plan_id" FROM "users" ORDER BY "clerk_user_id" LIMIT $1 OFFSET $2
+      """
+      configuration: "postgresql_config"
+    )
+  usersUsingSubscriptions_clerk_user_id_fkey(clerk_user_id: String!): Users
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT "clerk_user_id", "created_at", "email", "plan_id" FROM "users" WHERE "clerk_user_id" = $1
+      """
+      configuration: "postgresql_config"
+    )
+  usersUsingUsers_plan_id_fkey(id: Int!): [Users]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      SELECT "clerk_user_id", "created_at", "email", "plan_id" FROM "users" WHERE "plan_id" = $1
+      """
+      configuration: "postgresql_config"
+    )
 }
 
 """
@@ -496,6 +650,127 @@ type Mutation {
         "sender" = COALESCE($5, "sender")
       WHERE
         "id" = $1
+      RETURNING *
+      """
+      configuration: "postgresql_config"
+    )
+  " Mutations for type 'Plans' "
+  deletePlans(id: Int!): Plans
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "plans"
+      dml: DELETE
+      configuration: "postgresql_config"
+    )
+  insertPlans(features: JSON, price: Int!, name: String!): Plans
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "plans"
+      dml: INSERT
+      configuration: "postgresql_config"
+    )
+  updatePlans(id: Int!, features: JSON, name: String, price: Int): Plans
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      UPDATE "plans" SET
+        "features" = COALESCE($2, "features"),
+        "name" = COALESCE($3, "name"),
+        "price" = COALESCE($4, "price")
+      WHERE
+        "id" = $1
+      RETURNING *
+      """
+      configuration: "postgresql_config"
+    )
+  " Mutations for type 'Subscriptions' "
+  deleteSubscriptions(id: Int!): Subscriptions
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "subscriptions"
+      dml: DELETE
+      configuration: "postgresql_config"
+    )
+  insertSubscriptions(
+    clerk_user_id: String
+    started_at: DateTime
+    plan_id: Int
+    status: String
+    canceled_at: DateTime
+  ): Subscriptions
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "subscriptions"
+      dml: INSERT
+      configuration: "postgresql_config"
+    )
+  updateSubscriptions(
+    id: Int!
+    canceled_at: DateTime
+    clerk_user_id: String
+    plan_id: Int
+    started_at: DateTime
+    status: String
+  ): Subscriptions
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      UPDATE "subscriptions" SET
+        "canceled_at" = COALESCE($2, "canceled_at"),
+        "clerk_user_id" = COALESCE($3, "clerk_user_id"),
+        "plan_id" = COALESCE($4, "plan_id"),
+        "started_at" = COALESCE($5, "started_at"),
+        "status" = COALESCE($6, "status")
+      WHERE
+        "id" = $1
+      RETURNING *
+      """
+      configuration: "postgresql_config"
+    )
+  " Mutations for type 'Users' "
+  deleteUsers(clerk_user_id: String!): Users
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "users"
+      dml: DELETE
+      configuration: "postgresql_config"
+    )
+  insertUsers(
+    created_at: DateTime!
+    email: String
+    plan_id: Int
+    clerk_user_id: String!
+  ): Users
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "users"
+      dml: INSERT
+      configuration: "postgresql_config"
+    )
+  updateUsers(
+    clerk_user_id: String!
+    created_at: DateTime
+    email: String
+    plan_id: Int
+  ): Users
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      query: """
+      UPDATE "users" SET
+        "created_at" = COALESCE($2, "created_at"),
+        "email" = COALESCE($3, "email"),
+        "plan_id" = COALESCE($4, "plan_id")
+      WHERE
+        "clerk_user_id" = $1
       RETURNING *
       """
       configuration: "postgresql_config"

@@ -1,10 +1,13 @@
 "use client";
 import Jumbotron from "@/components/Jumbotron";
 import { CREATE_CHATBOT } from "@/graphql/mutations/mutations";
-import { useMutation } from "@apollo/client";
+import { GET_CHATBOTS_BY_USER_ID } from "@/graphql/queries/queries";
+import { useChatbotLimitGuard } from "@/hooks/useChatbotLimitGuard";
+import { GetUserChatbotsResponse } from "@/types/types";
+import { useMutation, useQuery } from "@apollo/client";
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
-import React, { FormEvent, useState } from "react";
+import { FormEvent, useState } from "react";
 
 const CreateChatbotPage = () => {
   const { user } = useUser();
@@ -18,8 +21,33 @@ const CreateChatbotPage = () => {
     },
   });
 
+  const {
+    data: chatbotsByUser,
+    loading: chatbotsLoading,
+    error: chatbotsError,
+  } = useQuery<GetUserChatbotsResponse>(GET_CHATBOTS_BY_USER_ID, {
+    variables: {
+      clerk_user_id: user?.id,
+    },
+    skip: !user?.id, // Skip the query if user is not available
+  });
+
+  console.log("Chatbots List:", chatbotsByUser?.chatbotsByUser.length);
+
+  const { limitReached, planName, subscriptionStatus, chatbotLimit, loading } =
+    useChatbotLimitGuard(user?.id, chatbotsByUser?.chatbotsByUser?.length ?? 0);
+
   const handleCreateBot = async (e: FormEvent) => {
+    // Prevent the default form submission behavior
     e.preventDefault();
+
+    // Check if chatbot limit is reached
+    if (limitReached) {
+      console.error(
+        `Chatbot limit reached for plan: ${planName}, limit: ${chatbotLimit}`
+      );
+      return;
+    }
 
     try {
       const data = await createChatbot();

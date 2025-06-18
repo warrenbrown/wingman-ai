@@ -17,7 +17,7 @@ const ViewChatbots = async () => {
   if (!userId) return;
   // Get ChatBotsbyuser
 
-  const { data: chatbotsListByClerkUserId } = await serverClient.query<
+  const { data: chatbotsByUser } = await serverClient.query<
     GetChatBotByUserData,
     GetChatBotByUserDataVariables
   >({
@@ -33,7 +33,7 @@ const ViewChatbots = async () => {
         Active Chatbots
       </h1>
 
-      {chatbotsListByClerkUserId.chatbotsListByClerkUserId.length === 0 && (
+      {chatbotsByUser?.chatbotsByUser.length === 0 && (
         <div>
           <p>
             You have not created any chatbots yet, Click on the button below to
@@ -47,14 +47,12 @@ const ViewChatbots = async () => {
         </div>
       )}
       <ul className="space-y-5 flex flex-col">
-        {chatbotsListByClerkUserId &&
-          chatbotsListByClerkUserId?.chatbotsListByClerkUserId?.map(
-            (chatbot) => (
-              <Link href={`edit-chatbot/${chatbot.id}`} key={chatbot.id}>
-                <ChatbotDetails chatbot={chatbot} />
-              </Link>
-            )
-          )}
+        {chatbotsByUser &&
+          chatbotsByUser?.chatbotsByUser?.map((chatbot) => (
+            <Link href={`edit-chatbot/${chatbot.id}`} key={chatbot.id}>
+              <ChatbotDetails chatbot={chatbot} />
+            </Link>
+          ))}
       </ul>
     </div>
   );

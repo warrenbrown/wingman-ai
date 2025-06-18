@@ -28,6 +28,7 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
   const [deleteChatbot] = useMutation(DELETE_CHATBOT);
   const { id } = use(params);
   const [newCharacteristic, setNewCharacteristic] = useState("");
+  console.log("User:", user);
 
   const [updateChatbot] = useMutation(UPDATE_CHATBOT, {
     variables: {
