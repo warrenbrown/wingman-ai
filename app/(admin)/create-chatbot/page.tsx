@@ -32,8 +32,6 @@ const CreateChatbotPage = () => {
       skip: !user?.id, // Skip the query if user is not available
     });
 
-  console.log("Chatbots List:", chatbotsByUser?.chatbotsByUser.length);
-
   const { limitReached, planName, subscriptionStatus, chatbotLimit, loading } =
     useChatbotLimitGuard(user?.id, chatbotsByUser?.chatbotsByUser?.length ?? 0);
 
