@@ -27,7 +27,7 @@ export const GET_CHATBOT_BY_ID = gql`
 
 export const GET_CHATBOTS_BY_USER_ID = gql`
   query GetChatbotsByUserId($clerk_user_id: String!) {
-    chatbotsListByClerkUserId(clerk_user_id: $clerk_user_id) {
+    chatbotsByUser: chatbotsListByClerkUserId(clerk_user_id: $clerk_user_id) {
       id
       name
       created_at
@@ -75,6 +75,49 @@ export const GET_CHAT_SESSION_MESSAGES = gql`
       guests {
         name
         email
+      }
+    }
+  }
+`;
+
+export const GET_PLAN = gql`
+  query GetPlanByName($name: String!) {
+    plan: plansUsingplans_name_key(name: $name) {
+      id
+      name
+      price
+    }
+  }
+`;
+
+export const GET_USER_BY_CLERK_ID = gql`
+  query GetUserByClerkId($clerk_user_id: String!) {
+    users(clerk_user_id: $clerk_user_id) {
+      clerk_user_id
+      plan_id
+      created_at
+      plans {
+        id
+        name
+        characteristic_limit
+        chatbot_limit
+      }
+    }
+  }
+`;
+
+export const GET_SUBSCRIPTIONS_BY_USER = gql`
+  query GetSubscriptionsByUser($clerk_user_id: String!) {
+    subscriptionsByUser(clerk_user_id: $clerk_user_id) {
+      id
+      status
+      started_at
+      canceled_at
+      plan {
+        id
+        name
+        price_cents
+        interval
       }
     }
   }

@@ -19,6 +19,7 @@ export default function RootLayout({
       <ClerkProvider>
         <html lang="en">
           <body className="min-h-screen flex">
+            {/* <InitUser /> */}
             {children}
             <Toaster />
           </body>

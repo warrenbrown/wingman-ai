@@ -20,6 +20,20 @@ const ReviewSessions = async () => {
     query: GET_USER_CHATBOTS,
     variables: { userId },
   });
+
+  if (!chatbotsByUser || chatbotsByUser.length === 0) {
+    return (
+      <div className="flex-1 px-10">
+        <h1 className="text-xl lg:text-3xl font-semibold mt-10">
+          No Chat Sessions Found
+        </h1>
+        <p className="mb-5">
+          You have not created any chatbots yet. Please create a chatbot to
+          start reviewing chat sessions.
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="flex-1 px-10">
       <h1 className="text-xl lg:text-3xl font-semibold mt-10">Chat Sessions</h1>

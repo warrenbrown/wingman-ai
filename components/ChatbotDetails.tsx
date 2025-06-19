@@ -26,11 +26,12 @@ const ChatbotDetails = ({ chatbot }: ChatbotDetailsProps) => {
             <p>No characteristics added yet.</p>
           )}
 
-          {chatbot.chatbot_characteristics.map((characteristic) => (
-            <li key={characteristic?.id} className="list-disc break-words">
-              {characteristic.content}
-            </li>
-          ))}
+          {chatbot &&
+            chatbot.chatbot_characteristics.map((characteristic) => (
+              <li key={characteristic?.id} className="list-disc break-words">
+                {characteristic.content}
+              </li>
+            ))}
         </ul>
         <h3 className="italic"># of Sessions:</h3>
         <p>{chatbot.chat_sessions.length}</p>

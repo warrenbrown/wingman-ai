@@ -1,3 +1,17 @@
+export interface Plan {
+  id: number;
+  name: string;
+  price: number;
+  features: Record<string, any>;
+}
+
+export interface User {
+  id: number;
+  clerk_id: string;
+  plan_id: number;
+  created_at: string;
+  plan?: Plan;
+}
 export interface Chatbot {
   id: number;
   clerk_user_id: string;
@@ -57,7 +71,7 @@ export interface GetChatBotByIdVariables {
   id: string;
 }
 export interface GetChatBotByUserData {
-  chatbotsListByClerkUserId: Chatbot[];
+  chatbotsByUser: Chatbot[];
 }
 export interface GetChatBotByUserDataVariables {
   clerk_user_id: string;
@@ -87,8 +101,14 @@ export interface GetChatSessionMessagesVariables {
   id: number;
 }
 
-// export interface ChatCompetionMessageParam {
-//   role: "system" | "user";
-//   name: string;
-//   content: string;
-// }
+export interface GetPlanByNameResponse {
+  plan: Plan;
+}
+
+export interface GetUserByClerkIdResponse {
+  usersByClerkId: User | null;
+}
+
+export interface GetUserChatbotsListResponse {
+  chatbotsByUser: Chatbot[];
+}

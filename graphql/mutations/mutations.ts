@@ -124,3 +124,73 @@ export const INSERT_CHAT_SESSION = gql`
     }
   }
 `;
+
+export const CREATE_USER = gql`
+  mutation InsertUser(
+    $clerk_user_id: String!
+    $created_at: DateTime!
+    $email: String
+    $plan_id: Int
+  ) {
+    insertUsers(
+      clerk_user_id: $clerk_user_id
+      created_at: $created_at
+      email: $email
+      plan_id: $plan_id
+    ) {
+      clerk_user_id
+      plan_id
+      created_at
+    }
+  }
+`;
+
+export const CREATE_SUBSCRIPTION = gql`
+  mutation CreateSubscription(
+    $clerk_user_id: String!
+    $plan_id: Int!
+    $started_at: DateTime!
+  ) {
+    insertSubscriptions(
+      clerk_user_id: $clerk_user_id
+      plan_id: $plan_id
+      started_at: $started_at
+      status: "active"
+    ) {
+      plan_id
+      status
+      started_at
+    }
+  }
+`;
+
+export const UPDATE_SUBSCRIPTION_STATUS = gql`
+  mutation UpdateSubscriptionStatus(
+    $id: Int!
+    $status: String!
+    $canceled_at: DateTime
+  ) {
+    updateSubscriptions(id: $id, status: $status, canceled_at: $canceled_at) {
+      id
+      status
+      canceled_at
+    }
+  }
+`;
+
+export const UPDATE_USER_PLAN = gql`
+  mutation UpdateUserPlan($clerk_user_id: String!, $plan_id: Int!) {
+    updateUsers(clerk_user_id: $clerk_user_id, plan_id: $plan_id) {
+      clerk_user_id
+      plan_id
+    }
+  }
+`;
+
+export const DELETE_SUBSCRIPTION = gql`
+  mutation DeleteSubscription($id: Int!) {
+    deleteSubscriptions(id: $id) {
+      id
+    }
+  }
+`;

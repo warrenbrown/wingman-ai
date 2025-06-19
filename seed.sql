@@ -30,13 +30,38 @@ CREATE TABLE chat_sessions (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
--- Create the messages table
 CREATE TABLE messages (
     id SERIAL PRIMARY KEY,
     chat_session_id INT REFERENCES chat_sessions(id) ON DELETE CASCADE,
     content TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     sender VARCHAR(50) NOT NULL -- 'user' or 'ai'
+);
+
+-- Create the plans table
+CREATE TABLE plans (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    price INT NOT NULL,
+    features JSONB DEFAULT '{}'::jsonb
+);
+
+-- Create the users table
+CREATE TABLE users (
+    clerk_user_id TEXT PRIMARY KEY,
+    plan_id INT REFERENCES plans(id),
+    email TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+-- Create the subscriptions table
+CREATE TABLE subscriptions (
+    id SERIAL PRIMARY KEY,
+    clerk_user_id TEXT REFERENCES users(clerk_user_id) ON DELETE CASCADE,
+    plan_id INT REFERENCES plans(id),
+    status TEXT DEFAULT 'active',
+    started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    canceled_at TIMESTAMP
 );
 
 -- ----------------------------------------------
@@ -85,6 +110,24 @@ EXECUTE FUNCTION set_created_at();
 INSERT INTO chatbots (clerk_user_id, name, created_at) VALUES
 ('clerk_user_1', 'Customer Support Bot', CURRENT_TIMESTAMP),
 ('clerk_user_2', 'Sales Bot', CURRENT_TIMESTAMP);
+
+-- Insert sample plan data
+INSERT INTO plans (name, price, features) VALUES
+('Free', 0, '{"messages": 50, "files": false, "support": "community"}'),
+('Standard', 12, '{"messages": "unlimited", "files": true, "support": "email"}'),
+('Pro', 29, '{"messages": "unlimited", "files": true, "api": true, "support": "priority"}')
+ON CONFLICT (name) DO NOTHING;
+
+-- Insert sample user data
+INSERT INTO users (clerk_user_id, email, plan_id, created_at) VALUES
+('clerk_user_1', 'user1@example.com', 1, CURRENT_TIMESTAMP),
+('clerk_user_2', 'user2@example.com', 2, CURRENT_TIMESTAMP)
+ON CONFLICT (clerk_user_id) DO NOTHING;
+
+-- Insert sample subscription data
+INSERT INTO subscriptions (clerk_user_id, plan_id, status, started_at) VALUES
+('clerk_user_1', 1, 'active', CURRENT_TIMESTAMP),
+('clerk_user_2', 2, 'active', CURRENT_TIMESTAMP);
 
 -- Insert sample chatbot characteristics data
 INSERT INTO chatbot_characteristics (chatbot_id, content, created_at) VALUES
