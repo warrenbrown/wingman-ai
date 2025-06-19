@@ -1,5 +1,6 @@
 "use client";
 import Jumbotron from "@/components/Jumbotron";
+import UpgradeModal from "@/components/UpgradeModal";
 import { CREATE_CHATBOT } from "@/graphql/mutations/mutations";
 import { GET_CHATBOTS_BY_USER_ID } from "@/graphql/queries/queries";
 import { useChatbotLimitGuard } from "@/hooks/useChatbotLimitGuard";
@@ -13,6 +14,7 @@ import Loading from "../loading";
 const CreateChatbotPage = () => {
   const { user } = useUser();
   const [name, setName] = useState("");
+  const [showUpgrade, setShowUpgrade] = useState(false);
   const router = useRouter();
   const [createChatbot] = useMutation(CREATE_CHATBOT, {
     variables: {
@@ -22,16 +24,13 @@ const CreateChatbotPage = () => {
     },
   });
 
-  const {
-    data: chatbotsByUser,
-    loading: chatbotsLoading,
-    error: chatbotsError,
-  } = useQuery<GetUserChatbotsResponse>(GET_CHATBOTS_BY_USER_ID, {
-    variables: {
-      clerk_user_id: user?.id,
-    },
-    skip: !user?.id, // Skip the query if user is not available
-  });
+  const { data: chatbotsByUser, loading: chatbotsLoading } =
+    useQuery<GetUserChatbotsResponse>(GET_CHATBOTS_BY_USER_ID, {
+      variables: {
+        clerk_user_id: user?.id,
+      },
+      skip: !user?.id, // Skip the query if user is not available
+    });
 
   console.log("Chatbots List:", chatbotsByUser?.chatbotsByUser.length);
 
@@ -39,14 +38,10 @@ const CreateChatbotPage = () => {
     useChatbotLimitGuard(user?.id, chatbotsByUser?.chatbotsByUser?.length ?? 0);
 
   const handleCreateBot = async (e: FormEvent) => {
-    // Prevent the default form submission behavior
     e.preventDefault();
 
-    // Check if chatbot limit is reached
     if (limitReached) {
-      console.error(
-        `Chatbot limit reached for plan: ${planName}, limit: ${chatbotLimit}`
-      );
+      setShowUpgrade(true);
       return;
     }
 
@@ -73,6 +68,12 @@ const CreateChatbotPage = () => {
         placeHolderText="Chatbot Name..."
         handleSubmit={handleCreateBot}
       />
+      {showUpgrade && (
+        <UpgradeModal
+          onClose={() => setShowUpgrade(false)}
+          message={`Your (${planName}) plan allows ${chatbotLimit} chatbots.`}
+        />
+      )}
     </div>
   );
 };

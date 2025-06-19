@@ -96,6 +96,12 @@ export const GET_USER_BY_CLERK_ID = gql`
       clerk_user_id
       plan_id
       created_at
+      plans {
+        id
+        name
+        characteristic_limit
+        chatbot_limit
+      }
     }
   }
 `;

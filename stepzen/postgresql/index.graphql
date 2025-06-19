@@ -56,7 +56,8 @@ type Plans {
   id: Int!
   name: String!
   price: Int!
-  chatbot_limit: Int!
+  chatbot_limit: Int
+  characteristic_limit: Int
   subscriptions: [Subscriptions]
     @materializer(query: "subscriptionsUsingSubscriptions_plan_id_fkey")
   users: [Users] @materializer(query: "usersUsingUsers_plan_id_fkey")
@@ -344,7 +345,7 @@ type Query {
       type: "postgresql"
       schema: "public"
       query: """
-      SELECT "features", "id", "name", "price" FROM "plans" WHERE "id" = $1
+      SELECT * FROM "plans" WHERE "id" = $1
       """
       configuration: "postgresql_config"
     )

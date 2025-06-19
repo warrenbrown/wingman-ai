@@ -2,6 +2,7 @@
 import Loading from "@/app/(admin)/loading";
 import Avatar from "@/components/Avatar";
 import CustomCard from "@/components/CustomCard";
+import UpgradeModal from "@/components/UpgradeModal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BASE_URL } from "@/graphql/appolloClient";
@@ -11,6 +12,7 @@ import {
   UPDATE_CHATBOT,
 } from "@/graphql/mutations/mutations";
 import { GET_CHATBOT_BY_ID } from "@/graphql/queries/queries";
+import { useCharacteristicLimitGuard } from "@/hooks/useCharcteristicLimitGuard";
 import { GetChatBotByIdResponse, GetChatBotByIdVariables } from "@/types/types";
 import { useMutation, useQuery } from "@apollo/client";
 import { useUser } from "@clerk/nextjs";
@@ -28,7 +30,7 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
   const [deleteChatbot] = useMutation(DELETE_CHATBOT);
   const { id } = use(params);
   const [newCharacteristic, setNewCharacteristic] = useState("");
-  console.log("User:", user);
+  const [showUpgrade, setShowUpgrade] = useState(false);
 
   const [updateChatbot] = useMutation(UPDATE_CHATBOT, {
     variables: {
@@ -61,8 +63,20 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
     }
   );
 
+  const { limitReached, planName, characteristicLimit } =
+    useCharacteristicLimitGuard(
+      user?.id,
+      data?.chatbots?.chatbot_characteristics.length ?? 0
+    );
+
+  console.log(characteristicLimit);
+
   const handlCreateCharacteristic = async (e: FormEvent) => {
     e.preventDefault();
+    if (limitReached) {
+      setShowUpgrade(true);
+      return;
+    }
 
     try {
       await createChatbotCharacteristic();
@@ -208,6 +222,12 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
           </ul>
         </div>
       </section>
+      {showUpgrade && (
+        <UpgradeModal
+          onClose={() => setShowUpgrade(false)}
+          message={`Your (${planName}) plan allows ${characteristicLimit} characteristics.`}
+        />
+      )}
     </div>
   );
 };

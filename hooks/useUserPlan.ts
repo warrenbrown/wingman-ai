@@ -7,17 +7,19 @@ export function useUserPlan(clerkUserId: string | undefined) {
     variables: { clerk_user_id: clerkUserId },
   });
 
-  const userData = data?.users?.[0];
-  const plan = userData?.plan;
+  const userData = data?.users;
+  const plan = userData?.plans;
   const chatbotLimit = plan?.chatbot_limit ?? 1;
   const planName = plan?.name ?? "Free";
   const subscriptionStatus = userData?.subscription?.status ?? "inactive";
+  const characteristicLimit = plan?.characteristic_limit ?? 0;
 
   return {
     userId: clerkUserId,
     planName,
     chatbotLimit,
     subscriptionStatus,
+    characteristicLimit,
     loading,
     error,
   };
