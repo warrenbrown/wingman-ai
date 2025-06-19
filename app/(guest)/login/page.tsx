@@ -26,7 +26,10 @@ const LoginPage = () => {
           </div>
         </div>
 
-        <SignIn routing="hash" fallbackRedirectUrl={`/?plan=${plan}`} />
+        <SignIn
+          routing="hash"
+          fallbackRedirectUrl={`/after-login?plan=${plan}`}
+        />
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import Loading from "../loading";
 
 const CreateChatbotPage = () => {
   const { user } = useUser();
@@ -59,6 +60,7 @@ const CreateChatbotPage = () => {
   };
 
   if (!user) return null;
+  if (chatbotsLoading) return <Loading />;
   return (
     <div className="p-5">
       <Jumbotron

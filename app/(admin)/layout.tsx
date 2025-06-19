@@ -1,9 +1,8 @@
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 import React from "react";
 import Header from "../../components/Header";
 import Sidebar from "../../components/Sidebar";
-import { auth } from "@clerk/nextjs/server";
-import { redirect } from "next/navigation";
-import InitUser from "@/components/InitUser";
 
 const AdminLayout = async ({
   children,
@@ -19,7 +18,6 @@ const AdminLayout = async ({
         {/* Sidebar */}
         <Sidebar />
         <div className="flex justify-center flex-1 lg:justify-start max-w-5xl mx-auto items-start">
-          <InitUser />
           {children}
         </div>
       </div>

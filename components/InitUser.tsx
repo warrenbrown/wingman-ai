@@ -1,15 +1,14 @@
 "use client";
-import { useEffect, useState } from "react";
+import {
+  CREATE_SUBSCRIPTION,
+  CREATE_USER,
+} from "@/graphql/mutations/mutations";
+import { GET_PLAN, GET_USER_BY_CLERK_ID } from "@/graphql/queries/queries";
+import { GetPlanByNameResponse } from "@/types/types";
+import { useApolloClient, useMutation } from "@apollo/client";
 import { useUser } from "@clerk/nextjs";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMutation, useApolloClient, useQuery } from "@apollo/client";
-import { GET_PLAN, GET_USER_BY_CLERK_ID } from "@/graphql/queries/queries";
-import {
-  CREATE_USER,
-  CREATE_SUBSCRIPTION,
-} from "@/graphql/mutations/mutations";
-import { GetPlanByNameResponse } from "@/types/types";
-import { create } from "domain";
+import { useEffect, useState } from "react";
 
 export default function InitUser() {
   const { user, isSignedIn, isLoaded } = useUser();
@@ -96,7 +95,7 @@ export default function InitUser() {
     if (isLoaded && isSignedIn && !userInitialized) {
       handleInitUser();
     }
-  }, [isLoaded, isSignedIn, userInitialized]);
+  }, [isLoaded, isSignedIn, userInitialized, handleInitUser]);
 
   return null;
 }

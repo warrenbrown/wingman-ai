@@ -1,3 +1,4 @@
+import { SignInButton } from "@clerk/nextjs";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -13,6 +14,17 @@ export default function LandingPage() {
           Supercharge your productivity with AI. Choose a plan that suits your
           needs.
         </p>
+
+        <div className="mb-8">
+          <p className="text-gray-600">
+            Already have an account?{" "}
+            <SignInButton mode="modal" fallbackRedirectUrl="/after-login">
+              <span className="text-blue-600 hover:underline cursor-pointer">
+                Sign in here
+              </span>
+            </SignInButton>
+          </p>
+        </div>
 
         <div className="grid md:grid-cols-3 gap-8 justify-center w-full">
           {/* Free Plan */}
