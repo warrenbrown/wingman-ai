@@ -1,18 +1,16 @@
 "use client";
+import { useUserPlan } from "@/hooks/useUserPlan";
 import {
+  SignedIn,
   SignedOut,
   SignInButton,
   SignUpButton,
-  SignedIn,
-  UserButton,
-  useUser,
   useAuth,
+  UserButton,
 } from "@clerk/nextjs";
 import Link from "next/link";
-import React from "react";
 import Avatar from "./Avatar";
 import { Badge } from "./ui/badge";
-import { useUserPlan } from "@/hooks/useUserPlan";
 
 const Header = () => {
   // Get Clerk user ID

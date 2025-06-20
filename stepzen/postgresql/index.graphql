@@ -71,6 +71,7 @@ type Subscriptions {
   plans: Plans @materializer(query: "plansUsingSubscriptions_plan_id_fkey")
   started_at: DateTime
   status: String
+  trial_expires_at: DateTime
   users: Users
     @materializer(query: "usersUsingSubscriptions_clerk_user_id_fkey")
 }
@@ -702,6 +703,7 @@ type Mutation {
     plan_id: Int
     status: String
     canceled_at: DateTime
+    trial_expires_at: DateTime
   ): Subscriptions
     @dbquery(
       type: "postgresql"
@@ -717,6 +719,7 @@ type Mutation {
     plan_id: Int
     started_at: DateTime
     status: String
+    trial_expires_at: DateTime
   ): Subscriptions
     @dbquery(
       type: "postgresql"
