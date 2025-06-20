@@ -150,16 +150,19 @@ export const CREATE_SUBSCRIPTION = gql`
     $clerk_user_id: String!
     $plan_id: Int!
     $started_at: DateTime!
+    $trial_expires_at: DateTime
   ) {
     insertSubscriptions(
       clerk_user_id: $clerk_user_id
       plan_id: $plan_id
       started_at: $started_at
+      trial_expires_at: $trial_expires_at
       status: "active"
     ) {
       plan_id
       status
       started_at
+      trial_expires_at
     }
   }
 `;

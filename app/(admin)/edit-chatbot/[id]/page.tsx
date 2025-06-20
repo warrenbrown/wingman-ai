@@ -69,8 +69,6 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
       data?.chatbots?.chatbot_characteristics.length ?? 0
     );
 
-  console.log(characteristicLimit);
-
   const handlCreateCharacteristic = async (e: FormEvent) => {
     e.preventDefault();
     if (limitReached) {
