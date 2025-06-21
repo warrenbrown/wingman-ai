@@ -6,13 +6,10 @@ import UpgradeModal from "@/components/UpgradeModal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BASE_URL } from "@/graphql/appolloClient";
-import {
-  CREATE_CHATBOT_CHARACTERISTIC,
-  DELETE_CHATBOT,
-  UPDATE_CHATBOT,
-} from "@/graphql/mutations/mutations";
+import { CREATE_CHATBOT_CHARACTERISTIC } from "@/graphql/mutations/mutations";
 import { GET_CHATBOT_BY_ID } from "@/graphql/queries/queries";
 import { useCharacteristicLimitGuard } from "@/hooks/useCharcteristicLimitGuard";
+import { useDeleteChatbot, useUpdateChatbot } from "@/services/chatbotService";
 import { GetChatBotByIdResponse, GetChatBotByIdVariables } from "@/types/types";
 import { useMutation, useQuery } from "@apollo/client";
 import { useUser } from "@clerk/nextjs";
@@ -27,21 +24,13 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
   const router = useRouter();
   const { user } = useUser();
   const [chatbotName, setChatbotName] = useState("");
-  const [deleteChatbot] = useMutation(DELETE_CHATBOT);
   const { id } = use(params);
   const [newCharacteristic, setNewCharacteristic] = useState("");
   const [showUpgrade, setShowUpgrade] = useState(false);
 
-  const [updateChatbot] = useMutation(UPDATE_CHATBOT, {
-    variables: {
-      id,
-      clerk_user_id: user?.id,
-      name: chatbotName,
-      created_at: new Date().toISOString(),
-    },
-    refetchQueries: ["GetChatBotById"],
-  });
+  const { remove } = useDeleteChatbot();
 
+  const { update } = useUpdateChatbot();
   const { data, loading } = useQuery<
     GetChatBotByIdResponse,
     GetChatBotByIdVariables
@@ -102,13 +91,7 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
     e.preventDefault();
     if (!user) return;
     try {
-      const promise = updateChatbot();
-      setChatbotName("");
-      toast.promise(promise, {
-        loading: "Updating....",
-        success: "Chatbot successfully updated!",
-        error: "Failed to update chatbot!",
-      });
+      await update(id, user.id, chatbotName);
     } catch (error) {
       console.error(error);
       console.log(error);
@@ -122,12 +105,8 @@ const EditChatbot = ({ params }: { params: Promise<{ id: string }> }) => {
     if (!isConfirmed) return;
 
     try {
-      const promise = deleteChatbot({ variables: { id } });
-      toast.promise(promise, {
-        loading: "Deleting...",
-        success: "Chatbot successfully deleted!",
-        error: "Failed to delete chatbot",
-      });
+      if (!id) return;
+      await remove(id);
       router.push(`/create-chatbot`);
     } catch (error) {
       console.error("Failed to Delete Chatbot", error);

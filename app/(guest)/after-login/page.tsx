@@ -11,7 +11,7 @@ import {
 } from "@/graphql/mutations/mutations";
 import client from "@/graphql/appolloClient";
 import Loading from "../loading";
-import { stripe } from "@/lib/utils";
+import { stripe } from "@/utils/utils";
 
 export default function AfterLoginPage() {
   const { user, isSignedIn } = useUser();
