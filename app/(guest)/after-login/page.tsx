@@ -11,6 +11,7 @@ import {
 } from "@/graphql/mutations/mutations";
 import client from "@/graphql/appolloClient";
 import Loading from "../loading";
+import { stripe } from "@/lib/utils";
 
 export default function AfterLoginPage() {
   const { user, isSignedIn } = useUser();
@@ -34,7 +35,7 @@ export default function AfterLoginPage() {
 
       if (data?.users?.clerk_user_id === clerkId) {
         console.log("User already exists. Skipping creation.");
-        router.replace("/"); // user exists, go to dashboard
+        router.replace("/");
         return;
       }
 
@@ -46,25 +47,37 @@ export default function AfterLoginPage() {
       const planId = planData?.plan?.id;
       const now = new Date().toISOString();
 
+      // ✅ Create Stripe Customer
+      const stripeCustomer = await stripe.customers.create({
+        email,
+        metadata: { clerk_user_id: clerkId },
+      });
+
+      // ✅ Create user in your DB
       await createUser({
         variables: {
           clerk_user_id: clerkId,
           email,
           created_at: now,
           plan_id: planId,
+          stripe_customer_id: stripeCustomer.id, // Pass to DB
         },
       });
 
+      // ✅ Create subscription entry
       await createSubscription({
         variables: {
           clerk_user_id: clerkId,
           plan_id: planId,
           started_at: now,
           status: "active",
+          trial_expires_at: new Date(
+            Date.now() + 14 * 24 * 60 * 60 * 1000
+          ).toISOString(), // 14-day trial
         },
       });
 
-      router.replace("/"); // redirect to dashboard
+      router.replace("/");
     };
 
     init();
