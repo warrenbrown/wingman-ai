@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
-import { useUser } from "@clerk/nextjs";
-import { useSearchParams, useRouter } from "next/navigation";
-import { useMutation, useQuery } from "@apollo/client";
-import { GET_USER_BY_CLERK_ID, GET_PLAN } from "@/graphql/queries/queries";
-import {
-  CREATE_USER,
-  CREATE_SUBSCRIPTION,
-} from "@/graphql/mutations/mutations";
 import client from "@/graphql/appolloClient";
+import {
+  CREATE_SUBSCRIPTION,
+  CREATE_USER,
+} from "@/graphql/mutations/mutations";
+import { GET_PLAN, GET_USER_BY_CLERK_ID } from "@/graphql/queries/queries";
+import { useMutation, useQuery } from "@apollo/client";
+import { useUser } from "@clerk/nextjs";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import Loading from "../loading";
 
 export default function AfterLoginPage() {
