@@ -13,7 +13,7 @@ jobs:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
-      API_URL: ${{ secrets.API_URL }}
+      DATABASE_URL: ${{ secrets.API_URL }}
       GRAPHQL_TOKEN: ${{ secrets.GRAPHQL_TOKEN }}
       NEXT_PUBLIC_GRAPHQL_ENDPOINT: ${{ secrets.NEXT_PUBLIC_GRAPHQL_ENDPOINT }}
     steps:

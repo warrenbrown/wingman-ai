@@ -29,7 +29,15 @@ const Header = () => {
       <div className="flex items-center">
         <SignedIn>
           <div className="relative">
-            <UserButton />
+            <UserButton
+              appearance={{
+                elements: {
+                  userButtonPopoverFooter: "hidden", // optionally hide default links
+                },
+              }}
+              userProfileMode="navigation"
+              userProfileUrl="/account"
+            />
             <Badge
               className="absolute -bottom-1 -right-1 px-1.5 py-0.5 text-[8px] rounded-full border border-white bg-white shadow"
               variant="outline"

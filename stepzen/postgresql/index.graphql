@@ -87,6 +87,23 @@ type Users {
     @materializer(query: "subscriptionsUsingSubscriptions_clerk_user_id_fkey")
 }
 
+type TokenUsage {
+  id: Int!
+  clerk_user_id: String!
+  chatbot_id: Int
+  prompt_tokens: Int!
+  completion_tokens: Int!
+  total_tokens: Int!
+  created_at: DateTime!
+}
+
+type TokenUsageSummary {
+  clerk_user_id: String!
+  prompt_tokens: Int
+  completion_tokens: Int
+  total_tokens: Int
+}
+
 """
 The following queries are just a set of examples of how to access your schema.
 Feel free to modify them or aggregate more.
@@ -405,6 +422,30 @@ type Query {
       configuration: "postgresql_config"
     )
   " Queries for type 'Users' "
+  tokenUsageByUser(clerk_user_id: String!): [TokenUsage]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "token_usage"
+      configuration: "postgresql_config"
+    )
+  token_usage_total_by_user(clerk_user_id: String!): [TokenUsageSummary]
+    @dbquery(
+      type: "postgresql"
+      schema: "public"
+      table: "token_usage"
+      query: """
+      SELECT
+          clerk_user_id,
+          SUM(prompt_tokens) AS prompt_tokens,
+          SUM(completion_tokens) AS completion_tokens,
+          SUM(total_tokens) AS total_tokens
+        FROM token_usage
+        WHERE clerk_user_id = $1
+        GROUP BY clerk_user_id
+      """
+      configuration: "postgresql_config" # <-- this must match your StepZen config
+    )
   users(clerk_user_id: String!): Users
     @dbquery(
       type: "postgresql"

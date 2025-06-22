@@ -47,6 +47,7 @@ const ChatbotPage = ({ params }: { params: Promise<{ id: string }> }) => {
   const [email, setEmail] = useState("");
   const [isOpen, setIsOpen] = useState(true);
   const [chatId, setChatId] = useState<number>(0);
+  const [guestId, setGuestId] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
 
@@ -62,6 +63,8 @@ const ChatbotPage = ({ params }: { params: Promise<{ id: string }> }) => {
       variables: { id },
     }
   );
+
+  console.log("CHATBOTDATA", chatBotData);
 
   const { data } = useQuery<
     GetChatSessionMessagesResponse,
@@ -83,9 +86,15 @@ const ChatbotPage = ({ params }: { params: Promise<{ id: string }> }) => {
 
     setLoading(true);
 
-    const chatId = await startNewChat(name, email, parseInt(id));
+    const result = await startNewChat(name, email, parseInt(id));
+    if (!result) {
+      setLoading(false);
+      return;
+    }
+    const { chatSessionId, guestSessionId } = result;
 
-    setChatId(chatId);
+    setChatId(chatSessionId);
+    setGuestId(guestSessionId);
     setLoading(false);
     setIsOpen(false);
   };
@@ -136,10 +145,12 @@ const ChatbotPage = ({ params }: { params: Promise<{ id: string }> }) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          clerk_user_id: chatBotData?.chatbots.clerk_user_id,
           chat_session_id: chatId,
           chatbot_id: id,
           content: message,
           name: name,
+          guest_id: guestId,
         }),
       });
 
