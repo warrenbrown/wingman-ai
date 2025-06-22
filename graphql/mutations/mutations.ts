@@ -126,7 +126,7 @@ export const INSERT_CHAT_SESSION = gql`
 `;
 
 export const CREATE_USER = gql`
-  mutation InsertUser(
+  mutation insertUsers(
     $clerk_user_id: String!
     $created_at: DateTime!
     $email: String
