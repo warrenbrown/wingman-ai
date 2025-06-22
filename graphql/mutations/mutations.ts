@@ -131,16 +131,19 @@ export const CREATE_USER = gql`
     $created_at: DateTime!
     $email: String
     $plan_id: Int
+    $stripe_customer_id: String
   ) {
     insertUsers(
       clerk_user_id: $clerk_user_id
       created_at: $created_at
       email: $email
       plan_id: $plan_id
+      stripe_customer_id: $stripe_customer_id
     ) {
       clerk_user_id
       plan_id
       created_at
+      stripe_customer_id
     }
   }
 `;
