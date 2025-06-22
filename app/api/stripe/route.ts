@@ -1,10 +1,5 @@
 import { sql } from "@/lib/server/db";
-
-import Stripe from "stripe";
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2025-05-28.basil",
-});
+import { stripe } from "@/lib/stripe";
 
 async function getStripeCustomerId(userId: string): Promise<string> {
   const result = await sql`
