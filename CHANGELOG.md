@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/warrenbrown/wingman-ai/compare/v1.1.1...v1.2.0) (2025-06-22)
+
+
+### Features
+
+* added stripe integration for adding customer id ([#17](https://github.com/warrenbrown/wingman-ai/issues/17)) ([9afb051](https://github.com/warrenbrown/wingman-ai/commit/9afb0514103cde9488642baa5341f3cb406e012c))
+
 ## [1.1.1](https://github.com/warrenbrown/wingman-ai/compare/v1.1.0...v1.1.1) (2025-05-25)
 
 
