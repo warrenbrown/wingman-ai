@@ -11,7 +11,6 @@ import {
 } from "@/graphql/mutations/mutations";
 import client from "@/graphql/appolloClient";
 import Loading from "../loading";
-import { stripe } from "@/utils/utils";
 
 export default function AfterLoginPage() {
   const { user, isSignedIn } = useUser();
@@ -46,23 +45,54 @@ export default function AfterLoginPage() {
 
       const planId = planData?.plan?.id;
       const now = new Date().toISOString();
+      console.log(now);
 
-      // ✅ Create Stripe Customer
-      const stripeCustomer = await stripe.customers.create({
-        email,
-        metadata: { clerk_user_id: clerkId },
-      });
+      // ✅ Create Stripe Customer makeapi call to stripe
+      const createStripeCustomer = async () => {
+        try {
+          const res = await fetch("/api/stripe/create-customer", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              clerkUserId: user.id,
+              email: user?.primaryEmailAddress?.emailAddress,
+            }),
+          });
+
+          if (!res.ok) throw new Error("Failed to create Stripe customer");
+
+          const data = await res.json();
+          console.log("Stripe customer ID:", data.customerId);
+          return data.customerId;
+        } catch (error) {
+          console.error("Error creating Stripe customer:", error);
+          return null;
+        }
+      };
+      const customerId = await createStripeCustomer();
+      if (!customerId) return;
 
       // ✅ Create user in your DB
-      await createUser({
-        variables: {
-          clerk_user_id: clerkId,
-          email,
-          created_at: now,
-          plan_id: planId,
-          stripe_customer_id: stripeCustomer.id, // Pass to DB
-        },
-      });
+      try {
+        if (!customerId) {
+          throw new Error("Stripe customer ID is missing. Cannot create user.");
+        }
+
+        await createUser({
+          variables: {
+            clerk_user_id: clerkId,
+            created_at: now,
+            email,
+            plan_id: planId,
+            stripe_customer_id: customerId,
+          },
+        });
+      } catch (error) {
+        console.error("Failed to create user:", error);
+        return;
+      }
 
       // ✅ Create subscription entry
       await createSubscription({
