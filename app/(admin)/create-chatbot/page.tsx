@@ -1,11 +1,11 @@
 "use client";
 import Jumbotron from "@/components/Jumbotron";
 import UpgradeModal from "@/components/UpgradeModal";
-import { CREATE_CHATBOT } from "@/graphql/mutations/mutations";
 import { GET_CHATBOTS_BY_USER_ID } from "@/graphql/queries/queries";
 import { useChatbotLimitGuard } from "@/hooks/useChatbotLimitGuard";
+import { useCreateNewChatbot } from "@/services/chatbotService";
 import { GetUserChatbotsResponse } from "@/types/types";
-import { useMutation, useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client";
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
@@ -16,13 +16,8 @@ const CreateChatbotPage = () => {
   const [name, setName] = useState("");
   const [showUpgrade, setShowUpgrade] = useState(false);
   const router = useRouter();
-  const [createChatbot] = useMutation(CREATE_CHATBOT, {
-    variables: {
-      clerk_user_id: user?.id,
-      name,
-      createdAt: new Date().toISOString(),
-    },
-  });
+
+  const { create } = useCreateNewChatbot();
 
   const { data: chatbotsByUser, loading: chatbotsLoading } =
     useQuery<GetUserChatbotsResponse>(GET_CHATBOTS_BY_USER_ID, {
@@ -44,9 +39,18 @@ const CreateChatbotPage = () => {
     }
 
     try {
-      const data = await createChatbot();
+      if (!user?.id)
+        throw new Error("User ID is required to create a chatbot.");
+
+      const { data } = await create(user.id, name);
+
+      const chatbotId = data?.insertChatbots?.id;
+      if (!chatbotId) {
+        throw new Error("Failed to create chatbot.");
+      }
+
       setName("");
-      router.push(`/edit-chatbot/${data.data.insertChatbots.id}`);
+      router.push(`/edit-chatbot/${chatbotId}`);
     } catch (error) {
       console.error("There was an error creating Chatbot", error);
     }
