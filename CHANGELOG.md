@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/warrenbrown/wingman-ai/compare/v1.3.0...v1.4.0) (2025-06-23)
+
+
+### Features
+
+* added new UI changes ([#23](https://github.com/warrenbrown/wingman-ai/issues/23)) ([8408e47](https://github.com/warrenbrown/wingman-ai/commit/8408e47c79a3a478c726c53ecb5cc51cc91081da))
+
 ## [1.3.0](https://github.com/warrenbrown/wingman-ai/compare/v1.2.0...v1.3.0) (2025-06-23)
 
 
