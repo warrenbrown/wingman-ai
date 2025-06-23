@@ -28,8 +28,18 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY, // This is the default and can be omitted
 });
 
+const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+
 export async function POST(req: NextRequest) {
-  const { chat_session_id, chatbot_id, content, name } = await req.json();
+  const {
+    chat_session_id,
+    chatbot_id,
+    content,
+    name,
+    clerk_user_id,
+    guest_id,
+  } = await req.json();
+  console.log("guest_id: ", guest_id);
 
   try {
     // Step 1: Fetch chat bot characteristics from database
@@ -95,10 +105,26 @@ export async function POST(req: NextRequest) {
         content: content,
       },
     ];
-
     const response = await openai.chat.completions.create({
       model: "gpt-3.5-turbo",
       messages: messages,
+      user: `${clerk_user_id}${guest_id}`,
+    });
+
+    const usage = response.usage; // { prompt_tokens, completion_tokens, total_tokens }
+    console.log("RESPONSE LOOKING FOR CUSTOMID:", response);
+
+    // Send a POST request to your token logging API
+    await fetch(`${baseUrl}/api/tokens/log-usage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        clerk_user_id,
+        chatbot_id,
+        prompt_tokens: usage?.prompt_tokens,
+        completion_tokens: usage?.completion_tokens,
+        total_tokens: usage?.total_tokens,
+      }),
     });
 
     const aiResponse = response?.choices?.[0]?.message?.content?.trim();

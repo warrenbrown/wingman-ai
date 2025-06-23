@@ -105,6 +105,10 @@ export const INSERT_GUEST = gql`
       email
       name
       created_at
+      chat_sessions {
+        guest_id
+        chatbot_id
+      }
     }
   }
 `;

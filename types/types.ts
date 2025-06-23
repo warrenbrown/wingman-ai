@@ -64,6 +64,16 @@ export interface ChatSessionMessages {
   };
 }
 
+export interface TokenUsage {
+  id: number;
+  clerk_user_id: string;
+  chatbot_id: number;
+  prompt_tokens: number;
+  completion_tokens: number;
+  total_tokens: number;
+  created_at: string;
+}
+
 export interface GetChatBotByIdResponse {
   chatbots: Chatbot;
 }
@@ -111,4 +121,8 @@ export interface GetUserByClerkIdResponse {
 
 export interface GetUserChatbotsListResponse {
   chatbotsByUser: Chatbot[];
+}
+
+export interface GetTokenUsageByUserResponse {
+  tokenUsageByUser: TokenUsage[];
 }

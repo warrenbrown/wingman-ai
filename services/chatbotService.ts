@@ -18,8 +18,6 @@ export const useCreateNewChatbot = () => {
       },
     });
 
-  console.log(result);
-
   return { create, ...result };
 };
 
@@ -27,7 +25,6 @@ export const useDeleteChatbot = () => {
   const [deleteChatbot] = useMutation(DELETE_CHATBOT);
 
   const remove = (id: string) => {
-    console.log("PARAMETER", id);
     const promise = deleteChatbot({ variables: { id } });
     toast.promise(promise, {
       loading: "Deleting...",

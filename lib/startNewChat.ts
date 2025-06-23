@@ -49,7 +49,7 @@ export const startNewChat = async (
       },
     });
 
-    return chatSessionId;
+    return { chatSessionId, guestSessionId: guestId };
   } catch (error) {
     console.log("Error starting new chat session", error);
   }
