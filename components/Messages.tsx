@@ -4,6 +4,7 @@ import { UserCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import Avatar from "./Avatar";
+import { ThinkingBubble } from "./ThinkingBubble";
 
 interface MessagesProps {
   messages: Message[];
@@ -18,24 +19,30 @@ const Messages = ({
   guestName,
 }: MessagesProps) => {
   const ref = useRef<HTMLDivElement>(null);
+  const lastMessageRef = useRef<HTMLDivElement>(null);
   const path = usePathname();
   const isReviewPage = path.includes("review-sessions");
 
   useEffect(() => {
-    if (ref.current) {
-      ref.current.scrollIntoView({ behavior: "smooth" });
+    if (lastMessageRef.current) {
+      requestAnimationFrame(() => {
+        lastMessageRef.current?.scrollIntoView({ behavior: "smooth" });
+      });
     }
   }, [messages]);
 
-  if (!messages) return;
-
   return (
-    <div className="flex-1 flex flex-col overflow-y-auto space-y-10 py-10 px-5 bg-white rounded-lg">
-      {messages.map((message) => {
+    <div
+      ref={ref}
+      className="flex-1 flex flex-col overflow-y-auto space-y-10 py-10 px-5 bg-white rounded-lg scroll-smooth"
+    >
+      {messages?.map((message, index) => {
         const isSender = message.sender !== "user";
+        const isLast = index === messages.length - 1;
         return (
           <div
             key={message.id}
+            ref={isLast ? lastMessageRef : null}
             className={`chat ${isSender ? "chat-start" : "chat-end"} relative`}
           >
             {isReviewPage && (
@@ -54,19 +61,22 @@ const Messages = ({
                 <UserCircle className="text-[#f46494] h-12 w-12" />
               )}
             </div>
-            <p
-              className={`chat-bubble text-white rounded-xl ${
-                isSender
-                  ? "chat-bubble-primary bg-[#f46494]"
-                  : "chat-bubble-secondary bg-gray-500 text-gray-900"
-              }`}
-            >
-              {message.content}
-            </p>
+            {message.sender === "ai" && message.content === "" ? (
+              <ThinkingBubble />
+            ) : (
+              <p
+                className={`chat-bubble text-white rounded-xl ${
+                  isSender
+                    ? "chat-bubble-primary bg-[#f46494]"
+                    : "chat-bubble-secondary bg-gray-500 text-gray-900"
+                }`}
+              >
+                {message.content}
+              </p>
+            )}
           </div>
         );
       })}
-      <div></div>
     </div>
   );
 };
