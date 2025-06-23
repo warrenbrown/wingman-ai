@@ -64,8 +64,6 @@ const ChatbotPage = ({ params }: { params: Promise<{ id: string }> }) => {
     }
   );
 
-  console.log("CHATBOTDATA", chatBotData);
-
   const { data } = useQuery<
     GetChatSessionMessagesResponse,
     GetChatSessionMessagesVariables
@@ -126,7 +124,7 @@ const ChatbotPage = ({ params }: { params: Promise<{ id: string }> }) => {
     //  And show loading state for AI resposne
     const loadingMessage: Message = {
       id: Date.now() + 2,
-      content: "Thinking",
+      content: "", // we'll use this as a flag
       created_at: new Date().toISOString(),
       chat_session_id: chatId,
       sender: "ai",
