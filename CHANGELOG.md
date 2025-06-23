@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/warrenbrown/wingman-ai/compare/v1.2.0...v1.3.0) (2025-06-23)
+
+
+### Features
+
+* added ability to pull token usage ([#19](https://github.com/warrenbrown/wingman-ai/issues/19)) ([e6bfb88](https://github.com/warrenbrown/wingman-ai/commit/e6bfb88abb35dce913ac25ea9f2bc1400b060bce))
+
 ## [1.2.0](https://github.com/warrenbrown/wingman-ai/compare/v1.1.1...v1.2.0) (2025-06-22)
 
 
