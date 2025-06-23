@@ -16,6 +16,7 @@ jobs:
       DATABASE_URL: ${{ secrets.API_URL }}
       GRAPHQL_TOKEN: ${{ secrets.GRAPHQL_TOKEN }}
       NEXT_PUBLIC_GRAPHQL_ENDPOINT: ${{ secrets.NEXT_PUBLIC_GRAPHQL_ENDPOINT }}
+      STRIPE_SECRET_KEY: ${{secrets.STRIPE_SECRET_KEY}}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
